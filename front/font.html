@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClientesPRO</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+/* ── SOFT UI DESIGN SYSTEM ───────────────────────────────── */
+:root {
+  --bg:       #eef0f5;
+  --surface:  #f5f6fa;
+  --white:    #ffffff;
+  --shadow-sm: 4px 4px 10px rgba(163,177,198,0.5), -4px -4px 10px rgba(255,255,255,0.9);
+  --shadow-in: inset 3px 3px 7px rgba(163,177,198,0.45), inset -3px -3px 7px rgba(255,255,255,0.85);
+  --shadow-md: 6px 6px 16px rgba(163,177,198,0.55), -6px -6px 16px rgba(255,255,255,0.9);
+  --shadow-btn: 3px 3px 8px rgba(163,177,198,0.5), -2px -2px 6px rgba(255,255,255,0.85);
+  --text:     #374151;
+  --text2:    #6b7280;
+  --text3:    #9ca3af;
+  --blue:     #4f7ef8;
+  --blue-l:   #dce8ff;
+  --green:    #34d399;
+  --green-l:  #d1fae5;
+  --amber:    #f59e0b;
+  --amber-l:  #fef3c7;
+  --red:      #f87171;
+  --red-l:    #fee2e2;
+  --purple:   #8b5cf6;
+  --purple-l: #ede9fe;
+  --teal:     #2dd4bf;
+  --teal-l:   #ccfbf1;
+  --radius:   18px;
+  --radius-sm:12px;
+  --radius-xs: 8px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); font-size: 14px; min-height: 100vh; }
+
+/* ── LAYOUT ─────────────────────────────────────────────── */
+.app { display: flex; height: 100vh; overflow: hidden; }
+
+/* Sidebar */
+.sidebar {
+  width: 220px; flex-shrink: 0;
+  background: var(--bg);
+  padding: 28px 16px;
+  display: flex; flex-direction: column; gap: 6px;
+  box-shadow: 4px 0 20px rgba(163,177,198,0.25);
+}
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 16px; font-weight: 700; color: var(--blue);
+  padding: 10px 14px 22px;
+  letter-spacing: -0.3px;
+}
+.logo i { font-size: 22px; }
+.nav-btn {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 16px; border-radius: var(--radius-sm);
+  border: none; background: transparent;
+  color: var(--text2); font-size: 13.5px;
+  cursor: pointer; font-family: inherit;
+  transition: all .2s; width: 100%; text-align: left;
+}
+.nav-btn:hover { color: var(--text); background: rgba(255,255,255,0.6); }
+.nav-btn.active {
+  background: var(--white);
+  color: var(--blue);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+.nav-btn i { font-size: 18px; }
+
+/* Main */
+.main { flex: 1; overflow-y: auto; padding: 28px 28px 40px; }
+.section { display: none; }
+.section.active { display: block; }
+.page-title {
+  font-size: 20px; font-weight: 700; color: var(--text);
+  margin-bottom: 22px; display: flex; align-items: center; gap: 10px;
+}
+.page-title i { font-size: 22px; color: var(--blue); }
+
+/* ── SOFT CARD ───────────────────────────────────────────── */
+.card {
+  background: var(--bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  padding: 22px 24px;
+}
+.card-white {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 22px 24px;
+}
+
+/* ── GRID ────────────────────────────────────────────────── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+
+/* ── STAT CARD ───────────────────────────────────────────── */
+.stat {
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  padding: 18px 20px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.stat-label { font-size: 12px; color: var(--text2); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+.stat-value { font-size: 24px; font-weight: 700; line-height: 1; }
+.stat-icon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 4px; }
+
+/* ── FORM ────────────────────────────────────────────────── */
+.field { margin-bottom: 16px; }
+.field label { display: block; font-size: 11.5px; font-weight: 600; color: var(--text2); margin-bottom: 7px; text-transform: uppercase; letter-spacing: 0.5px; }
+.field input, .field select, .field textarea {
+  width: 100%; padding: 11px 15px;
+  background: var(--bg);
+  border: none; border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-in);
+  color: var(--text); font-family: inherit; font-size: 14px;
+  transition: box-shadow .2s;
+}
+.field input:focus, .field select:focus { outline: none; box-shadow: var(--shadow-in), 0 0 0 2px var(--blue-l); }
+.field input[readonly] { color: var(--text2); }
+.field select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px; }
+
+.section-label {
+  font-size: 11px; font-weight: 700; color: var(--text3);
+  text-transform: uppercase; letter-spacing: 0.7px;
+  margin-bottom: 14px; margin-top: 18px;
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid rgba(163,177,198,0.3);
+}
+.section-label:first-child { margin-top: 0; }
+
+/* ── BUTTONS ─────────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 10px 20px; border-radius: var(--radius-xs);
+  border: none; cursor: pointer; font-family: inherit; font-size: 13.5px; font-weight: 600;
+  background: var(--bg); color: var(--text2);
+  box-shadow: var(--shadow-btn);
+  transition: all .15s;
+}
+.btn:hover { box-shadow: var(--shadow-md); color: var(--text); }
+.btn:active { box-shadow: var(--shadow-in); transform: scale(0.98); }
+.btn.primary { background: var(--blue); color: #fff; box-shadow: 3px 3px 10px rgba(79,126,248,0.4); }
+.btn.primary:hover { box-shadow: 4px 4px 14px rgba(79,126,248,0.55); }
+.btn.success { background: var(--green); color: #fff; box-shadow: 3px 3px 10px rgba(52,211,153,0.4); }
+.btn.danger  { background: var(--red);   color: #fff; box-shadow: 3px 3px 10px rgba(248,113,113,0.4); }
+.btn-row { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+.btn i { font-size: 16px; }
+
+/* ── BADGE ───────────────────────────────────────────────── */
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 11px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.badge.green  { background: var(--green-l);  color: #059669; }
+.badge.amber  { background: var(--amber-l);  color: #d97706; }
+.badge.red    { background: var(--red-l);    color: #dc2626; }
+.badge.blue   { background: var(--blue-l);   color: #2563eb; }
+.badge.purple { background: var(--purple-l); color: #7c3aed; }
+.badge.teal   { background: var(--teal-l);   color: #0d9488; }
+
+/* ── TABLE ───────────────────────────────────────────────── */
+.table-wrap { overflow-x: auto; border-radius: var(--radius-sm); }
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+th { text-align: left; padding: 12px 16px; font-size: 11px; font-weight: 700; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1.5px solid rgba(163,177,198,0.2); white-space: nowrap; }
+td { padding: 13px 16px; border-bottom: 1px solid rgba(163,177,198,0.15); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(255,255,255,0.5); }
+.code-cell { font-family: monospace; font-size: 12px; color: var(--text2); background: rgba(163,177,198,0.15); padding: 3px 8px; border-radius: 6px; }
+.wa-link { display: inline-flex; align-items: center; gap: 5px; color: #059669; text-decoration: none; font-weight: 600; font-size: 12px; padding: 4px 10px; border-radius: 20px; background: var(--green-l); transition: opacity .15s; }
+.wa-link:hover { opacity: .75; }
+
+/* ── PAY BAR ─────────────────────────────────────────────── */
+.pay-bar { height: 10px; border-radius: 10px; box-shadow: var(--shadow-in); overflow: hidden; margin: 10px 0; }
+.pay-fill { height: 100%; border-radius: 10px; background: var(--green); transition: width .5s cubic-bezier(.4,0,.2,1); }
+
+/* ── KANBAN ──────────────────────────────────────────────── */
+.kanban { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 8px; }
+.kanban-col { min-width: 230px; flex: 1; background: var(--bg); border-radius: var(--radius); box-shadow: var(--shadow-md); padding: 16px; }
+.kanban-header { font-size: 12px; font-weight: 700; color: var(--text2); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; }
+.kanban-count { background: var(--white); color: var(--text2); border-radius: 20px; padding: 2px 9px; font-size: 11px; box-shadow: var(--shadow-sm); }
+.kanban-card { background: var(--white); border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); padding: 13px 14px; margin-bottom: 10px; cursor: grab; transition: box-shadow .2s, transform .15s; }
+.kanban-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.kanban-card:active { cursor: grabbing; }
+.k-name { font-weight: 600; font-size: 13px; margin-bottom: 5px; }
+.k-val  { font-size: 12px; color: var(--text2); }
+.k-badges { display: flex; gap: 5px; margin-top: 9px; flex-wrap: wrap; }
+.kanban-add { width: 100%; background: transparent; border: 2px dashed rgba(163,177,198,0.4); border-radius: var(--radius-sm); padding: 9px; color: var(--text3); font-size: 13px; cursor: pointer; margin-top: 4px; font-family: inherit; font-weight: 600; transition: all .2s; display: flex; align-items: center; justify-content: center; gap: 5px; }
+.kanban-add:hover { background: rgba(255,255,255,0.7); color: var(--blue); border-color: var(--blue); }
+
+/* ── TRANSFER ────────────────────────────────────────────── */
+.transfer-arrow { text-align: center; color: var(--text3); font-size: 22px; margin: 2px 0 2px; }
+.tr-item { background: var(--white); border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); padding: 13px 16px; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.tr-icon { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; background: var(--blue-l); color: var(--blue); }
+
+/* ── MENSAGENS ───────────────────────────────────────────── */
+.msg-item { background: var(--white); border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); padding: 16px 18px; display: flex; align-items: flex-start; gap: 14px; margin-bottom: 12px; transition: box-shadow .2s; }
+.msg-item:hover { box-shadow: var(--shadow-md); }
+.msg-icon { width: 40px; height: 40px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.msg-title { font-weight: 700; font-size: 13.5px; margin-bottom: 6px; }
+.msg-text  { font-size: 13px; color: var(--text2); line-height: 1.6; }
+.msg-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.msg-actions .btn { padding: 7px 14px; font-size: 12px; }
+
+/* ── FIN ─────────────────────────────────────────────────── */
+.fin-section-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; margin-bottom: 14px; padding: 10px 14px; border-radius: var(--radius-sm); }
+.fin-row { display: flex; align-items: center; gap: 12px; padding: 11px 4px; border-bottom: 1px solid rgba(163,177,198,0.15); font-size: 13px; }
+.fin-row:last-child { border-bottom: none; }
+.fin-row .f-name { flex: 1; font-weight: 600; }
+.fin-row .f-days { font-size: 11px; color: var(--text3); }
+.fin-row .f-val  { font-weight: 700; min-width: 90px; text-align: right; }
+
+/* ── AVATAR ──────────────────────────────────────────────── */
+.avatar { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; background: var(--blue-l); color: var(--blue); box-shadow: var(--shadow-sm); }
+
+/* ── MODAL ───────────────────────────────────────────────── */
+.modal-bg { display: none; position: fixed; inset: 0; background: rgba(55,65,81,0.3); backdrop-filter: blur(4px); z-index: 200; align-items: center; justify-content: center; }
+.modal-bg.open { display: flex; }
+.modal { background: var(--bg); border-radius: var(--radius); box-shadow: var(--shadow-md); padding: 28px; width: min(460px, 92vw); max-height: 88vh; overflow-y: auto; }
+.modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.modal-title { font-size: 17px; font-weight: 700; }
+.modal-close { background: var(--bg); border: none; font-size: 18px; cursor: pointer; color: var(--text2); padding: 6px 8px; border-radius: 8px; box-shadow: var(--shadow-sm); }
+.modal-close:hover { color: var(--red); }
+
+/* ── NOTIFY ──────────────────────────────────────────────── */
+.notif { position: fixed; bottom: 24px; right: 24px; background: var(--bg); border-radius: var(--radius-sm); box-shadow: var(--shadow-md); padding: 13px 20px; font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 9px; z-index: 300; transform: translateY(80px); opacity: 0; transition: all .3s cubic-bezier(.4,0,.2,1); max-width: 300px; }
+.notif.show { transform: translateY(0); opacity: 1; }
+
+/* ── LOADER ──────────────────────────────────────────────── */
+.loader { display: inline-block; width: 16px; height: 16px; border: 2.5px solid rgba(79,126,248,0.25); border-top-color: var(--blue); border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.api-banner { background: var(--amber-l); color: #92400e; border-radius: var(--radius-sm); padding: 12px 16px; font-size: 13px; font-weight: 600; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+.api-banner.ok { background: var(--green-l); color: #065f46; }
+.flex { display: flex; align-items: center; }
+.gap-8  { gap: 8px; }
+.gap-12 { gap: 12px; }
+.search-bar { display: flex; gap: 12px; margin-bottom: 18px; }
+.search-input { flex: 1; padding: 11px 16px; background: var(--bg); border: none; border-radius: var(--radius-xs); box-shadow: var(--shadow-in); color: var(--text); font-family: inherit; font-size: 14px; }
+.search-input:focus { outline: none; }
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ── SIDEBAR ── -->
+<aside class="sidebar">
+  <div class="logo"><i class="ti ti-building-store"></i> Sua Logo Paizão</div>
+  <button class="nav-btn active" onclick="nav('pedidos',this)"><i class="ti ti-shopping-cart"></i> Pedidos</button>
+  <button class="nav-btn" onclick="nav('clientes',this)"><i class="ti ti-users"></i> Clientes</button>
+  <button class="nav-btn" onclick="nav('financeiro',this)"><i class="ti ti-chart-pie"></i> Financeiro</button>
+  <button class="nav-btn" onclick="nav('kanban',this)"><i class="ti ti-layout-kanban"></i> Kanban</button>
+  <button class="nav-btn" onclick="nav('transferencias',this)"><i class="ti ti-transfer"></i> Transferências</button>
+  <button class="nav-btn" onclick="nav('mensagens',this)"><i class="ti ti-message-circle"></i> Mensagens</button>
+  <div style="flex:1"></div>
+  <div id="api-status" style="font-size:12px;color:var(--text3);padding:10px 14px;display:flex;align-items:center;gap:6px">
+    <span class="loader"></span> Conectando à API...
+  </div>
+</aside>
+
+<!-- ── MAIN ── -->
+<main class="main">
+
+<!-- PEDIDOS -->
+<div id="sec-pedidos" class="section active">
+  <div class="page-title"><i class="ti ti-shopping-cart"></i> Pedidos</div>
+  <div class="grid-2" style="align-items:start">
+    <div class="card">
+      <div class="section-label">Novo Pedido</div>
+      <div class="field"><label>Cliente</label>
+        <select id="p-cliente" onchange="preencherCodPedido()"></select></div>
+      <div class="field"><label>Código</label><input id="p-cod" placeholder="PED-001" /></div>
+      <div class="field"><label>Descrição</label><input id="p-desc" placeholder="Ex: Materiais elétricos" /></div>
+      <div class="field"><label>Valor Total (R$)</label><input id="p-total" type="number" min="0" step="0.01" placeholder="0,00" /></div>
+      <div class="field"><label>Vencimento</label><input id="p-venc" type="date" /></div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="criarPedido()"><i class="ti ti-plus"></i> Registrar</button>
+        <button class="btn" onclick="limparPedido()"><i class="ti ti-x"></i> Limpar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-label">Registrar Pagamento</div>
+      <div class="field"><label>Pedido</label>
+        <select id="pg-pedido" onchange="selecionarPedPag()"></select></div>
+      <div class="field"><label>Valor Original</label>
+        <input id="pg-original" readonly placeholder="R$ 0,00" style="font-weight:700" /></div>
+      <div class="field"><label>Já Pago</label>
+        <input id="pg-pago" readonly placeholder="R$ 0,00" style="color:var(--green)" /></div>
+      <div class="field"><label>Valor a Pagar Agora (R$)</label>
+        <input id="pg-valor" type="number" min="0" step="0.01" placeholder="0,00" oninput="calcRest()" /></div>
+      <div class="pay-bar"><div id="pg-bar" class="pay-fill" style="width:0%"></div></div>
+      <div class="field"><label>Saldo Restante</label>
+        <input id="pg-rest" readonly placeholder="R$ 0,00" /></div>
+      <div class="btn-row">
+        <button class="btn success" onclick="confirmarPag()"><i class="ti ti-check"></i> Confirmar Pagamento</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="section-label" style="margin-top:0">Todos os Pedidos</div>
+    <div class="table-wrap">
+      <table><thead><tr>
+        <th>Código</th><th>Cliente</th><th>Descrição</th><th>Total</th><th>Pago</th><th>Restante</th><th>Vencimento</th><th>Status</th>
+      </tr></thead>
+      <tbody id="tbody-ped"><tr><td colspan="8" style="text-align:center;color:var(--text3);padding:28px">Carregando...</td></tr></tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- CLIENTES -->
+<div id="sec-clientes" class="section">
+  <div class="page-title"><i class="ti ti-users"></i> Clientes</div>
+  <div class="search-bar">
+    <input class="search-input" id="busca" placeholder="Buscar por nome, código ou telefone..." oninput="filtrarCli()" />
+    <button class="btn primary" onclick="abrirModalCli()"><i class="ti ti-user-plus"></i> Novo Cliente</button>
+  </div>
+  <div class="card-white">
+    <div class="table-wrap">
+      <table><thead><tr>
+        <th>Código</th><th>Nome</th><th>WhatsApp</th><th>Cidade</th><th>Pedidos</th><th>A Pagar</th><th>Status</th><th></th>
+      </tr></thead>
+      <tbody id="tbody-cli"><tr><td colspan="8" style="text-align:center;color:var(--text3);padding:28px">Carregando...</td></tr></tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- FINANCEIRO -->
+<div id="sec-financeiro" class="section">
+  <div class="page-title"><i class="ti ti-chart-pie"></i> Financeiro</div>
+  <div class="grid-4" style="margin-bottom:22px">
+    <div class="stat"><div class="stat-icon" style="background:var(--blue-l);color:var(--blue)"><i class="ti ti-coin"></i></div><div class="stat-label">A Receber</div><div class="stat-value" id="fs-rec" style="color:var(--blue)">—</div></div>
+    <div class="stat"><div class="stat-icon" style="background:var(--green-l);color:var(--green)"><i class="ti ti-check"></i></div><div class="stat-label">Recebido</div><div class="stat-value" id="fs-pago" style="color:var(--green)">—</div></div>
+    <div class="stat"><div class="stat-icon" style="background:var(--red-l);color:var(--red)"><i class="ti ti-alert-triangle"></i></div><div class="stat-label">Débitos &gt;30d</div><div class="stat-value" id="fs-atras" style="color:var(--red)">—</div></div>
+    <div class="stat"><div class="stat-icon" style="background:var(--amber-l);color:var(--amber)"><i class="ti ti-calendar"></i></div><div class="stat-label">Futuros &gt;2m</div><div class="stat-value" id="fs-fut" style="color:var(--amber)">—</div></div>
+  </div>
+  <div class="grid-3" style="align-items:start">
+    <div class="card">
+      <div class="fin-section-title" style="background:var(--red-l);color:#dc2626"><i class="ti ti-alert-triangle"></i> Débitos &gt; 30 dias</div>
+      <div id="fin-atras"></div>
+    </div>
+    <div class="card">
+      <div class="fin-section-title" style="background:var(--blue-l);color:#2563eb"><i class="ti ti-clock"></i> A receber &lt; 30 dias</div>
+      <div id="fin-breve"></div>
+    </div>
+    <div class="card">
+      <div class="fin-section-title" style="background:var(--amber-l);color:#d97706"><i class="ti ti-calendar-event"></i> Futuros &gt; 2 meses</div>
+      <div id="fin-fut"></div>
+    </div>
+  </div>
+</div>
+
+<!-- KANBAN -->
+<div id="sec-kanban" class="section">
+  <div class="page-title"><i class="ti ti-layout-kanban"></i> Kanban</div>
+  <div class="kanban">
+    <div class="kanban-col" ondrop="drop(event,'Novo')" ondragover="allowDrop(event)">
+      <div class="kanban-header">Novo <span class="kanban-count" id="cnt-novo">0</span></div>
+      <div id="cards-novo"></div>
+      <button class="kanban-add" onclick="addKanban('Novo')"><i class="ti ti-plus"></i> Adicionar</button>
+    </div>
+    <div class="kanban-col" ondrop="drop(event,'Em Andamento')" ondragover="allowDrop(event)">
+      <div class="kanban-header">Em Andamento <span class="kanban-count" id="cnt-andamento">0</span></div>
+      <div id="cards-andamento"></div>
+      <button class="kanban-add" onclick="addKanban('Em Andamento')"><i class="ti ti-plus"></i> Adicionar</button>
+    </div>
+    <div class="kanban-col" ondrop="drop(event,'Aguardando')" ondragover="allowDrop(event)">
+      <div class="kanban-header">Aguardando <span class="kanban-count" id="cnt-aguardando">0</span></div>
+      <div id="cards-aguardando"></div>
+      <button class="kanban-add" onclick="addKanban('Aguardando')"><i class="ti ti-plus"></i> Adicionar</button>
+    </div>
+    <div class="kanban-col" ondrop="drop(event,'Concluído')" ondragover="allowDrop(event)">
+      <div class="kanban-header">Concluído <span class="kanban-count" id="cnt-concluido">0</span></div>
+      <div id="cards-concluido"></div>
+      <button class="kanban-add" onclick="addKanban('Concluído')"><i class="ti ti-plus"></i> Adicionar</button>
+    </div>
+  </div>
+</div>
+
+<!-- TRANSFERÊNCIAS -->
+<div id="sec-transferencias" class="section">
+  <div class="page-title"><i class="ti ti-transfer"></i> Transferências</div>
+  <div class="grid-2" style="align-items:start">
+    <div class="card">
+      <div class="section-label" style="margin-top:0">Nova Transferência</div>
+      <div class="field"><label>Tipo</label>
+        <select id="tr-tipo"><option>Pagamento de Pedido</option><option>Adiantamento</option><option>Devolução</option><option>Crédito</option><option>Ajuste Manual</option></select></div>
+      <div class="field"><label>Origem</label>
+        <select id="tr-origem"><option value="">Selecione...</option><option>Caixa</option><option>Conta Bancária</option><option>PIX</option></select></div>
+      <div class="transfer-arrow"><i class="ti ti-arrow-down"></i></div>
+      <div class="field"><label>Destino</label>
+        <select id="tr-dest"><option value="">Selecione...</option><option>Cliente</option><option>Conta Bancária</option><option>Fornecedor</option><option>Reserva</option></select></div>
+      <div class="field"><label>Cliente (opcional)</label>
+        <select id="tr-cli"></select></div>
+      <div class="field"><label>Valor (R$)</label><input id="tr-val" type="number" min="0" step="0.01" placeholder="0,00" /></div>
+      <div class="field"><label>Observação</label><input id="tr-obs" placeholder="Opcional..." /></div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="criarTransf()"><i class="ti ti-send"></i> Registrar</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-label" style="margin-top:0">Histórico</div>
+      <div id="tr-hist"><div style="color:var(--text3);font-size:13px">Nenhuma transferência.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MENSAGENS -->
+<div id="sec-mensagens" class="section">
+  <div class="page-title"><i class="ti ti-message-circle"></i> Mensagens Rápidas</div>
+  <div class="grid-2" style="align-items:start">
+    <div>
+      <div class="msg-item">
+        <div class="msg-icon" style="background:var(--red-l);color:var(--red)"><i class="ti ti-currency-dollar"></i></div>
+        <div style="flex:1">
+          <div class="msg-title">Cobrança de Débito</div>
+          <div class="msg-text" id="msg1">Olá {nome}, temos um débito em aberto de {valor} com vencimento em {data}. Por favor, entre em contato para regularização.</div>
+          <div class="msg-actions">
+            <button class="btn" onclick="copiarMsg('msg1')"><i class="ti ti-copy"></i> Copiar</button>
+            <button class="btn primary" onclick="enviarWA('msg1')"><i class="ti ti-brand-whatsapp"></i> WhatsApp</button>
+            <button class="btn" onclick="editarMsg('msg1')"><i class="ti ti-edit"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="msg-item">
+        <div class="msg-icon" style="background:var(--blue-l);color:var(--blue)"><i class="ti ti-receipt"></i></div>
+        <div style="flex:1">
+          <div class="msg-title">Confirmação de Pedido</div>
+          <div class="msg-text" id="msg2">Olá {nome}, seu pedido {codigo} foi registrado com sucesso! Valor total: {valor}. Obrigado pela confiança!</div>
+          <div class="msg-actions">
+            <button class="btn" onclick="copiarMsg('msg2')"><i class="ti ti-copy"></i> Copiar</button>
+            <button class="btn primary" onclick="enviarWA('msg2')"><i class="ti ti-brand-whatsapp"></i> WhatsApp</button>
+            <button class="btn" onclick="editarMsg('msg2')"><i class="ti ti-edit"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="msg-item">
+        <div class="msg-icon" style="background:var(--amber-l);color:var(--amber)"><i class="ti ti-clock"></i></div>
+        <div style="flex:1">
+          <div class="msg-title">Lembrete de Vencimento</div>
+          <div class="msg-text" id="msg3">Olá {nome}, lembramos que seu pedido {codigo} vence em {data}. Valor: {valor}. Estamos à disposição!</div>
+          <div class="msg-actions">
+            <button class="btn" onclick="copiarMsg('msg3')"><i class="ti ti-copy"></i> Copiar</button>
+            <button class="btn primary" onclick="enviarWA('msg3')"><i class="ti ti-brand-whatsapp"></i> WhatsApp</button>
+            <button class="btn" onclick="editarMsg('msg3')"><i class="ti ti-edit"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="msg-item">
+        <div class="msg-icon" style="background:var(--teal-l);color:var(--teal)"><i class="ti ti-check"></i></div>
+        <div style="flex:1">
+          <div class="msg-title">Confirmação de Pagamento</div>
+          <div class="msg-text" id="msg4">Olá {nome}, confirmamos o recebimento de {valor} referente ao pedido {codigo}. Obrigado!</div>
+          <div class="msg-actions">
+            <button class="btn" onclick="copiarMsg('msg4')"><i class="ti ti-copy"></i> Copiar</button>
+            <button class="btn primary" onclick="enviarWA('msg4')"><i class="ti ti-brand-whatsapp"></i> WhatsApp</button>
+            <button class="btn" onclick="editarMsg('msg4')"><i class="ti ti-edit"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-label" style="margin-top:0">Envio Personalizado</div>
+      <div class="field"><label>Cliente</label><select id="msg-cli"></select></div>
+      <div class="field"><label>Mensagem</label>
+        <textarea id="msg-custom" rows="5" style="width:100%;padding:11px 15px;background:var(--bg);border:none;border-radius:var(--radius-xs);box-shadow:var(--shadow-in);color:var(--text);font-family:inherit;font-size:14px;resize:vertical" placeholder="Digite sua mensagem..."></textarea>
+      </div>
+      <div class="field"><label>Variáveis</label>
+        <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:4px">
+          <span class="badge blue" style="cursor:pointer" onclick="inserirVar('{nome}')"><i class="ti ti-user"></i> {nome}</span>
+          <span class="badge teal" style="cursor:pointer" onclick="inserirVar('{valor}')"><i class="ti ti-currency-dollar"></i> {valor}</span>
+          <span class="badge amber" style="cursor:pointer" onclick="inserirVar('{data}')"><i class="ti ti-calendar"></i> {data}</span>
+          <span class="badge purple" style="cursor:pointer" onclick="inserirVar('{codigo}')"><i class="ti ti-hash"></i> {codigo}</span>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="enviarCustom()"><i class="ti ti-brand-whatsapp"></i> Enviar pelo WA</button>
+        <button class="btn" onclick="navigator.clipboard.writeText(document.getElementById('msg-custom').value).then(()=>notify('Copiado!'))"><i class="ti ti-copy"></i> Copiar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+</div><!-- /app -->
+
+<!-- Modal Cliente -->
+<div class="modal-bg" id="modal-cli">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="mc-titulo">Novo Cliente</div>
+      <button class="modal-close" onclick="fecharModal()"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="field"><label>Nome</label><input id="c-nome" placeholder="Nome completo" /></div>
+    <div class="field"><label>Código</label><input id="c-cod" placeholder="CLI-001" /></div>
+    <div class="field"><label>Email</label><input id="c-email" type="email" placeholder="email@exemplo.com" /></div>
+    <div class="field"><label>WhatsApp (com DDD)</label><input id="c-tel" placeholder="85999998888" /></div>
+    <div class="field"><label>Cidade</label><input id="c-cidade" placeholder="Quixadá" /></div>
+    <div class="btn-row">
+      <button class="btn primary" onclick="salvarCli()"><i class="ti ti-check"></i> Salvar</button>
+      <button class="btn" onclick="fecharModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Notificação -->
+<div class="notif" id="notif"><span id="notif-ico"></span><span id="notif-txt"></span></div>
+
+<script>
+// ── CONFIG ──────────────────────────────────────────────────
+const API = 'http://localhost:3001/api';  // Ajuste para sua URL de produção
+
+// ── STATE ────────────────────────────────────────────────────
+let clientes = [], pedidos = [], transferencias = [], kanbanCards = [];
+let editCliId = null, dragSrc = null;
+
+// ── INIT ─────────────────────────────────────────────────────
+async function init() {
+  await checkApi();
+  await Promise.all([carregarClientes(), carregarPedidos()]);
+  await Promise.all([carregarTransferencias(), carregarKanban()]);
+}
+init();
+
+async function checkApi() {
+  try {
+    const r = await fetch(API + '/ping');
+    if (r.ok) {
+      document.getElementById('api-status').innerHTML = '<span style="color:var(--green);font-size:16px">●</span> API conectada';
+    } else throw new Error();
+  } catch {
+    document.getElementById('api-status').innerHTML = '<span style="color:var(--red);font-size:16px">●</span> API offline — modo demo';
+    usarDemoData();
+  }
+}
+
+// ── API HELPERS ───────────────────────────────────────────────
+async function api(method, path, body) {
+  const r = await fetch(API + path, {
+    method,
+    headers: { 'Content-Type': 'application/json' },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  if (!r.ok) { const e = await r.json(); throw new Error(e.erro || 'Erro'); }
+  return r.json();
+}
+
+// ── NAV ───────────────────────────────────────────────────────
+function nav(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'financeiro') carregarFinanceiro();
+  if (id === 'kanban') renderKanban();
+  if (id === 'clientes') renderClientes();
+}
+
+// ── NOTIFY ────────────────────────────────────────────────────
+function notify(msg, type='ok') {
+  const icons = { ok: '✅', erro: '❌', info: 'ℹ️' };
+  document.getElementById('notif-ico').textContent = icons[type]||'✅';
+  document.getElementById('notif-txt').textContent = msg;
+  const n = document.getElementById('notif');
+  n.className = 'notif show';
+  setTimeout(() => n.className = 'notif', 2800);
+}
+
+// ── MODAL ─────────────────────────────────────────────────────
+function abrirModalCli(id=null) {
+  editCliId = id;
+  document.getElementById('mc-titulo').textContent = id ? 'Editar Cliente' : 'Novo Cliente';
+  if (id) {
+    const c = clientes.find(x => x.id === id);
+    document.getElementById('c-nome').value = c.nome;
+    document.getElementById('c-cod').value  = c.codigo;
+    document.getElementById('c-email').value = c.email||'';
+    document.getElementById('c-tel').value  = c.telefone||'';
+    document.getElementById('c-cidade').value = c.cidade||'';
+  } else {
+    ['c-nome','c-cod','c-email','c-tel','c-cidade'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('c-cod').value = 'CLI-' + String(clientes.length+1).padStart(3,'0');
+  }
+  document.getElementById('modal-cli').classList.add('open');
+}
+function fecharModal() { document.getElementById('modal-cli').classList.remove('open'); }
+
+// ── CLIENTES ──────────────────────────────────────────────────
+async function carregarClientes() {
+  try { clientes = await api('GET','/clientes'); } catch { clientes = []; }
+  renderClientes();
+  popularSelects();
+}
+
+function renderClientes(lista=null) {
+  const arr = lista || clientes;
+  const tb = document.getElementById('tbody-cli');
+  if (!arr.length) { tb.innerHTML='<tr><td colspan="8" style="text-align:center;color:var(--text3);padding:28px">Nenhum cliente.</td></tr>'; return; }
+  tb.innerHTML = arr.map(c => {
+    const saldo = parseFloat(c.saldo_devedor||0);
+    const badge = saldo > 0 ? '<span class="badge amber">Devedor</span>' : '<span class="badge green">Quite</span>';
+    const wa = c.telefone ? `<a class="wa-link" href="https://wa.me/55${c.telefone}" target="_blank"><i class="ti ti-brand-whatsapp"></i>${c.telefone}</a>` : '—';
+    const ini = c.nome.split(' ').map(n=>n[0]).slice(0,2).join('');
+    return `<tr>
+      <td><span class="code-cell">${c.codigo}</span></td>
+      <td><div class="flex gap-8"><div class="avatar">${ini}</div>${c.nome}</div></td>
+      <td>${wa}</td>
+      <td style="color:var(--text2)">${c.cidade||'—'}</td>
+      <td>${c.total_pedidos||0}</td>
+      <td style="font-weight:700;color:${saldo>0?'var(--red)':'var(--green)'}">${fmt(saldo)}</td>
+      <td>${badge}</td>
+      <td><div class="flex gap-8">
+        <button class="btn" style="padding:6px 10px;font-size:12px" onclick="abrirModalCli(${c.id})"><i class="ti ti-edit"></i></button>
+        <button class="btn danger" style="padding:6px 10px;font-size:12px" onclick="removerCli(${c.id})"><i class="ti ti-trash"></i></button>
+      </div></td>
+    </tr>`;
+  }).join('');
+}
+
+function filtrarCli() {
+  const q = document.getElementById('busca').value.toLowerCase();
+  renderClientes(clientes.filter(c => c.nome.toLowerCase().includes(q) || c.codigo.toLowerCase().includes(q) || (c.telefone||'').includes(q)));
+}
+
+async function salvarCli() {
+  const body = { nome:document.getElementById('c-nome').value.trim(), codigo:document.getElementById('c-cod').value.trim(), email:document.getElementById('c-email').value.trim(), telefone:document.getElementById('c-tel').value.trim().replace(/\D/g,''), cidade:document.getElementById('c-cidade').value.trim() };
+  if (!body.nome||!body.codigo) { alert('Preencha nome e código.'); return; }
+  try {
+    if (editCliId) await api('PUT',`/clientes/${editCliId}`,body);
+    else await api('POST','/clientes',body);
+    fecharModal();
+    await carregarClientes();
+    notify(editCliId ? 'Cliente atualizado!' : 'Cliente cadastrado!');
+  } catch(e) { notify(e.message,'erro'); }
+}
+
+async function removerCli(id) {
+  const c = clientes.find(x=>x.id===id);
+  if (!confirm(`Remover ${c.nome}?`)) return;
+  try { await api('DELETE',`/clientes/${id}`); await carregarClientes(); notify('Cliente removido.','info'); }
+  catch(e) { notify(e.message,'erro'); }
+}
+
+function popularSelects() {
+  const base = '<option value="">Selecione...</option>';
+  const opts = clientes.map(c=>`<option value="${c.id}">${c.codigo} — ${c.nome}</option>`).join('');
+  ['p-cliente','msg-cli'].forEach(id=>{ const el=document.getElementById(id); if(el) el.innerHTML=base+opts; });
+  document.getElementById('tr-cli').innerHTML = '<option value="">Opcional...</option>'+opts;
+  atualizarSelectPedidos();
+}
+
+// ── PEDIDOS ───────────────────────────────────────────────────
+async function carregarPedidos() {
+  try { pedidos = await api('GET','/pedidos'); } catch { pedidos = []; }
+  renderPedidos();
+  atualizarSelectPedidos();
+}
+
+function renderPedidos() {
+  const tb = document.getElementById('tbody-ped');
+  if (!pedidos.length) { tb.innerHTML='<tr><td colspan="8" style="text-align:center;color:var(--text3);padding:28px">Nenhum pedido.</td></tr>'; return; }
+  tb.innerHTML = pedidos.map(p => {
+    const rest = p.valor_total - p.valor_pago;
+    const pct  = Math.round(p.valor_pago/p.valor_total*100);
+    const dias = p.dias_venc;
+    let badge  = '';
+    if (rest<=0.01) badge='<span class="badge green">Quitado</span>';
+    else if (dias<-30) badge='<span class="badge red">Atrasado</span>';
+    else if (dias<=30)  badge='<span class="badge amber">Vence em breve</span>';
+    else                badge='<span class="badge blue">Futuro</span>';
+    return `<tr>
+      <td><span class="code-cell">${p.codigo}</span></td>
+      <td>${p.cliente_nome||'—'}</td>
+      <td>${p.descricao}</td>
+      <td style="font-weight:700">${fmt(p.valor_total)}</td>
+      <td style="color:var(--green)">${fmt(p.valor_pago)} <span style="font-size:11px;color:var(--text3)">(${pct}%)</span></td>
+      <td style="color:${rest>0.01?'var(--red)':'var(--green)'};font-weight:700">${fmt(rest)}</td>
+      <td style="color:var(--text2);font-size:12px">${p.vencimento?.slice(0,10)||''}</td>
+      <td>${badge}</td>
+    </tr>`;
+  }).join('');
+}
+
+function atualizarSelectPedidos() {
+  const el = document.getElementById('pg-pedido');
+  if (!el) return;
+  el.innerHTML = '<option value="">Escolha um pedido...</option>' + pedidos.filter(p=>p.valor_total-p.valor_pago>0.01).map(p=>`<option value="${p.id}">${p.codigo} — ${p.cliente_nome} (${fmt(p.valor_total-p.valor_pago)} rest.)</option>`).join('');
+}
+
+function preencherCodPedido() {
+  const cidx = document.getElementById('p-cliente').value;
+  if (!cidx) return;
+  const c = clientes.find(x=>x.id==cidx);
+  const n = pedidos.filter(p=>p.cliente_id==cidx).length;
+  document.getElementById('p-cod').value = `PED-${c.codigo}-${String(n+1).padStart(2,'0')}`;
+}
+
+async function criarPedido() {
+  const body = { cliente_id:parseInt(document.getElementById('p-cliente').value), codigo:document.getElementById('p-cod').value.trim(), descricao:document.getElementById('p-desc').value.trim(), valor_total:parseFloat(document.getElementById('p-total').value), vencimento:document.getElementById('p-venc').value };
+  if (!body.cliente_id||!body.codigo||!body.descricao||isNaN(body.valor_total)||!body.vencimento) { alert('Preencha todos os campos.'); return; }
+  try { await api('POST','/pedidos',body); await carregarPedidos(); limparPedido(); notify('Pedido registrado!'); }
+  catch(e) { notify(e.message,'erro'); }
+}
+
+function limparPedido() { ['p-cliente','p-cod','p-desc','p-total','p-venc'].forEach(id=>document.getElementById(id).value=''); }
+
+function selecionarPedPag() {
+  const id = document.getElementById('pg-pedido').value;
+  if (!id) return;
+  const p = pedidos.find(x=>x.id==id);
+  document.getElementById('pg-original').value = fmt(p.valor_total);
+  document.getElementById('pg-pago').value = fmt(p.valor_pago);
+  document.getElementById('pg-valor').value = '';
+  document.getElementById('pg-rest').value = fmt(p.valor_total-p.valor_pago);
+  document.getElementById('pg-bar').style.width = Math.round(p.valor_pago/p.valor_total*100)+'%';
+}
+
+function calcRest() {
+  const id = document.getElementById('pg-pedido').value;
+  if (!id) return;
+  const p = pedidos.find(x=>x.id==id);
+  const v = parseFloat(document.getElementById('pg-valor').value)||0;
+  const rest = Math.max(0, p.valor_total-p.valor_pago-v);
+  const pct  = Math.min(100, Math.round((p.valor_pago+v)/p.valor_total*100));
+  document.getElementById('pg-rest').value = fmt(rest);
+  document.getElementById('pg-rest').style.color = rest<0.01?'var(--green)':'var(--red)';
+  document.getElementById('pg-bar').style.width = pct+'%';
+  document.getElementById('pg-bar').style.background = pct===100?'var(--green)':'var(--blue)';
+}
+
+async function confirmarPag() {
+  const id = document.getElementById('pg-pedido').value;
+  const valor = parseFloat(document.getElementById('pg-valor').value);
+  if (!id||isNaN(valor)||valor<=0) { alert('Selecione pedido e informe valor.'); return; }
+  try { await api('POST',`/pedidos/${id}/pagamento`,{valor}); await carregarPedidos(); notify('Pagamento de '+fmt(valor)+' registrado!'); }
+  catch(e) { notify(e.message,'erro'); }
+}
+
+// ── FINANCEIRO ────────────────────────────────────────────────
+async function carregarFinanceiro() {
+  try {
+    const d = await api('GET','/pedidos/financeiro');
+    document.getElementById('fs-rec').textContent   = fmt(d.resumo.total_receber);
+    document.getElementById('fs-pago').textContent  = fmt(d.resumo.total_recebido);
+    document.getElementById('fs-atras').textContent = fmt(d.resumo.debitos_atraso);
+    document.getElementById('fs-fut').textContent   = fmt(d.resumo.futuros);
+    renderFinLista('fin-atras', d.atraso, 'dias_atraso', 'd atraso');
+    renderFinLista('fin-breve', d.breve,  'dias_restantes', 'd restantes');
+    renderFinLista('fin-fut',   d.futuro, 'dias_restantes', 'd');
+  } catch(e) { notify('Erro ao carregar financeiro','erro'); }
+}
+
+function renderFinLista(elId, arr, diasKey, sufixo) {
+  const el = document.getElementById(elId);
+  if (!arr.length) { el.innerHTML='<div style="color:var(--text3);font-size:13px;padding:8px">Nenhum item.</div>'; return; }
+  el.innerHTML = arr.map(x=>`<div class="fin-row"><span class="f-name">${x.nome}</span><span class="f-days">${x[diasKey]}${sufixo}</span><span class="f-val" style="color:var(--red)">${fmt(x.valor)}</span></div>`).join('');
+}
+
+// ── KANBAN ────────────────────────────────────────────────────
+async function carregarKanban() {
+  try { kanbanCards = await api('GET','/kanban'); } catch { kanbanCards = []; }
+  renderKanban();
+}
+
+function renderKanban() {
+  const cols = { 'Novo':'novo', 'Em Andamento':'andamento', 'Aguardando':'aguardando', 'Concluído':'concluido' };
+  Object.entries(cols).forEach(([col, key]) => {
+    const cards = kanbanCards.filter(c=>c.coluna===col);
+    document.getElementById('cnt-'+key).textContent = cards.length;
+    document.getElementById('cards-'+key).innerHTML = cards.map(c=>`
+      <div class="kanban-card" draggable="true" ondragstart="dragStart(event,${c.id})">
+        <div class="k-name">${c.titulo}</div>
+        ${c.cliente_nome?`<div class="k-val"><i class="ti ti-user" style="font-size:12px"></i> ${c.cliente_nome}</div>`:''}
+        ${c.valor?`<div class="k-val" style="font-weight:700;color:var(--blue)">${fmt(c.valor)}</div>`:''}
+        <div class="k-badges">
+          ${c.prioridade?`<span class="badge ${c.prioridade==='Alta'?'red':c.prioridade==='Média'?'amber':'green'}">${c.prioridade}</span>`:''}
+          <button onclick="removerKanban(${c.id})" style="margin-left:auto;background:none;border:none;cursor:pointer;color:var(--text3);font-size:14px;padding:0"><i class="ti ti-trash"></i></button>
+        </div>
+      </div>`).join('');
+  });
+}
+
+async function addKanban(col) {
+  const titulo = prompt('Título do card:'); if (!titulo) return;
+  const prioridade = prompt('Prioridade (Alta/Média/Baixa):') || 'Média';
+  try { await api('POST','/kanban',{titulo,coluna:col,prioridade}); await carregarKanban(); }
+  catch(e) { notify(e.message,'erro'); }
+}
+
+async function removerKanban(id) {
+  try { await api('DELETE',`/kanban/${id}`); kanbanCards = kanbanCards.filter(c=>c.id!==id); renderKanban(); }
+  catch(e) { notify(e.message,'erro'); }
+}
+
+function dragStart(e,id) { dragSrc=id; e.dataTransfer.effectAllowed='move'; }
+function allowDrop(e) { e.preventDefault(); }
+async function drop(e, col) {
+  e.preventDefault();
+  if (!dragSrc) return;
+  try { await api('PATCH',`/kanban/${dragSrc}/coluna`,{coluna:col}); await carregarKanban(); }
+  catch(e) { notify(e.message,'erro'); }
+  dragSrc = null;
+}
+
+// ── TRANSFERÊNCIAS ────────────────────────────────────────────
+async function carregarTransferencias() {
+  try { transferencias = await api('GET','/transferencias'); } catch { transferencias=[]; }
+  renderTransf();
+}
+
+async function criarTransf() {
+  const body = { tipo:document.getElementById('tr-tipo').value, origem:document.getElementById('tr-origem').value, destino:document.getElementById('tr-dest').value, cliente_id:document.getElementById('tr-cli').value||null, valor:parseFloat(document.getElementById('tr-val').value), observacao:document.getElementById('tr-obs').value };
+  if (!body.origem||!body.destino||isNaN(body.valor)||body.valor<=0) { alert('Preencha origem, destino e valor.'); return; }
+  try { await api('POST','/transferencias',body); await carregarTransferencias(); ['tr-origem','tr-dest','tr-cli','tr-val','tr-obs'].forEach(id=>document.getElementById(id).value=''); notify('Transferência registrada!'); }
+  catch(e) { notify(e.message,'erro'); }
+}
+
+function renderTransf() {
+  const el = document.getElementById('tr-hist');
+  if (!transferencias.length) { el.innerHTML='<div style="color:var(--text3);font-size:13px">Nenhuma transferência.</div>'; return; }
+  el.innerHTML = transferencias.slice(0,25).map(t=>`
+    <div class="tr-item">
+      <div class="tr-icon"><i class="ti ti-transfer"></i></div>
+      <div style="flex:1">
+        <div style="font-weight:700;font-size:13px">${t.tipo}</div>
+        <div style="font-size:12px;color:var(--text2)">${t.origem} → ${t.destino}${t.cliente_nome?' · '+t.cliente_nome:''}</div>
+        ${t.observacao?`<div style="font-size:12px;color:var(--text3)">${t.observacao}</div>`:''}
+      </div>
+      <div style="text-align:right">
+        <div style="font-weight:700;color:var(--blue)">${fmt(t.valor)}</div>
+        <div style="font-size:11px;color:var(--text3)">${new Date(t.criado_em).toLocaleDateString('pt-BR')}</div>
+      </div>
+    </div>`).join('');
+}
+
+// ── MENSAGENS ─────────────────────────────────────────────────
+function copiarMsg(id) { navigator.clipboard.writeText(document.getElementById(id).textContent).then(()=>notify('Copiado!')).catch(()=>{}); }
+function enviarWA(id) { window.open('https://wa.me/?text='+encodeURIComponent(document.getElementById(id).textContent),'_blank'); }
+function editarMsg(id) { const el=document.getElementById(id); const n=prompt('Editar:',el.textContent); if(n) { el.textContent=n; notify('Mensagem salva!'); } }
+function inserirVar(v) { const el=document.getElementById('msg-custom'); const s=el.selectionStart,e2=el.selectionEnd; el.value=el.value.slice(0,s)+v+el.value.slice(e2); el.focus(); el.selectionStart=el.selectionEnd=s+v.length; }
+function enviarCustom() {
+  const cidx = document.getElementById('msg-cli').value;
+  let txt = document.getElementById('msg-custom').value;
+  let tel = '';
+  if (cidx) { const c=clientes.find(x=>x.id==cidx); txt=txt.replace(/{nome}/g,c.nome); tel='55'+(c.telefone||''); }
+  window.open(`https://wa.me/${tel}?text=`+encodeURIComponent(txt),'_blank');
+}
+
+// ── UTIL ──────────────────────────────────────────────────────
+function fmt(v) {
+  return 'R$ '+(Math.round(parseFloat(v||0)*100)/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+
+// ── DEMO DATA (quando API offline) ───────────────────────────
+function usarDemoData() {
+  clientes = [
+    {id:1,codigo:'CLI-001',nome:'João da Silva',email:'joao@email.com',telefone:'85999998888',cidade:'Quixadá',total_pedidos:2,saldo_devedor:1300},
+    {id:2,codigo:'CLI-002',nome:'Maria Oliveira',email:'maria@email.com',telefone:'85988887777',cidade:'Fortaleza',total_pedidos:1,saldo_devedor:0},
+    {id:3,codigo:'CLI-003',nome:'Carlos Mendes',email:'carlos@email.com',telefone:'85977776666',cidade:'Sobral',total_pedidos:1,saldo_devedor:4000},
+  ];
+  const hoje = new Date(), d=(dias)=>{ const x=new Date(hoje); x.setDate(x.getDate()+dias); return x.toISOString().slice(0,10); };
+  pedidos = [
+    {id:1,cliente_id:1,cliente_nome:'João da Silva',codigo:'PED-CLI-001-01',descricao:'Materiais elétricos',valor_total:1500,valor_pago:200,vencimento:d(-45),dias_venc:-45,status:'parcial'},
+    {id:2,cliente_id:2,cliente_nome:'Maria Oliveira',codigo:'PED-CLI-002-01',descricao:'Consultoria',valor_total:2200,valor_pago:2200,vencimento:d(10),dias_venc:10,status:'quitado'},
+    {id:3,cliente_id:3,cliente_nome:'Carlos Mendes',codigo:'PED-CLI-003-01',descricao:'Equipamentos',valor_total:5000,valor_pago:1000,vencimento:d(75),dias_venc:75,status:'parcial'},
+    {id:4,cliente_id:1,cliente_nome:'João da Silva',codigo:'PED-CLI-001-02',descricao:'Instalação',valor_total:800,valor_pago:0,vencimento:d(-5),dias_venc:-5,status:'pendente'},
+  ];
+  kanbanCards = [
+    {id:1,titulo:'Proposta Carlos',cliente_nome:'Carlos Mendes',valor:5000,coluna:'Novo',prioridade:'Alta'},
+    {id:2,titulo:'Instalação João',cliente_nome:'João da Silva',valor:800,coluna:'Em Andamento',prioridade:'Média'},
+    {id:3,titulo:'Aprovação Maria',cliente_nome:'Maria Oliveira',valor:2200,coluna:'Concluído',prioridade:'Baixa'},
+  ];
+  renderClientes(); renderPedidos(); renderKanban(); popularSelects();
+}
+</script>
+</body>
+</html>
